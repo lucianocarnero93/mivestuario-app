@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { VivoPantalla } from "@/components/fija/vivo-pagina";
+import { VivoDemo } from "@/components/fija/pantallas-v2";
 import { leerMarcador } from "@/lib/fija/cloud";
+import { DEMO } from "@/lib/fija/demo-flag";
 import { cspVivo, descripcionCompartida, tituloCompartido, type MarcadorPublico } from "@/lib/fija/vivo";
 
 const SITIO = "https://www.mivestuario.com.ar";
@@ -12,6 +14,7 @@ export const Route = createFileRoute("/vivo")({
   }),
   loaderDeps: ({ search }) => ({ t: search.t, e: search.e }),
   loader: async ({ deps }): Promise<MarcadorPublico> => {
+    if (DEMO) return { ok: false, reason: "missing" };
     if (!deps.t && !deps.e) return { ok: false, reason: "missing" };
     try {
       return await leerMarcador({ data: deps });
@@ -49,5 +52,6 @@ export const Route = createFileRoute("/vivo")({
 function VivoRoute() {
   const { t, e } = Route.useSearch();
   const inicial = Route.useLoaderData();
+  if (DEMO) return <VivoDemo />;
   return <VivoPantalla t={t} e={e} inicial={inicial} />;
 }
