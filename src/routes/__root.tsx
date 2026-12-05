@@ -1,4 +1,5 @@
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { Analytics } from "@vercel/analytics/react";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PhoneShell } from "@/components/fija/phone-shell";
 import appCss from "../styles.css?url";
@@ -115,6 +116,7 @@ function RootDocument() {
           <PhoneShell />
         </AuthProvider>
         <Scripts />
+        <Analytics />
       </body>
     </html>
   );
